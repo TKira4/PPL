@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ôn tập câu hỏi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">OT</div>
+          <div>
+            <h1>Ôn tập</h1>
+            <p id="questionCount">Đang tải câu hỏi...</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Bộ câu hỏi</span>
+          <select id="topicSelect"></select>
+        </label>
+
+        <label class="field">
+          <span>Tìm kiếm</span>
+          <input id="searchInput" type="search" placeholder="Từ khóa, mã, đáp án..." />
+        </label>
+
+        <div class="mode-switch" role="tablist" aria-label="Chế độ học">
+          <button id="studyModeBtn" class="active" type="button">Ôn tập</button>
+          <button id="testModeBtn" type="button">Kiểm tra</button>
+        </div>
+
+        <div class="test-panel" id="testPanel" hidden>
+          <label class="field">
+            <span>Số câu</span>
+            <input id="testSizeInput" type="number" min="1" max="50" value="20" />
+          </label>
+          <button id="startTestBtn" class="primary" type="button">Bắt đầu kiểm tra</button>
+        </div>
+
+        <div class="stats">
+          <div>
+            <strong id="correctStat">0</strong>
+            <span>Đúng</span>
+          </div>
+          <div>
+            <strong id="wrongStat">0</strong>
+            <span>Sai</span>
+          </div>
+          <div>
+            <strong id="markedStat">0</strong>
+            <span>Đánh dấu</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="toolbar">
+          <button id="prevBtn" class="icon-btn" type="button" aria-label="Câu trước">‹</button>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="positionLabel">0 / 0</span>
+              <span id="sourceLabel"></span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+          </div>
+          <button id="nextBtn" class="icon-btn" type="button" aria-label="Câu sau">›</button>
+        </header>
+
+        <section id="emptyState" class="empty-state" hidden>
+          <h2>Không có câu hỏi phù hợp</h2>
+          <p>Thử đổi bộ câu hỏi hoặc bỏ bớt từ khóa tìm kiếm.</p>
+        </section>
+
+        <section id="questionCard" class="question-card" hidden>
+          <div class="question-meta">
+            <span id="questionBadge"></span>
+            <button id="markBtn" class="ghost" type="button">Đánh dấu</button>
+          </div>
+          <details id="sharedContextBox" class="shared-context" open hidden>
+            <summary>
+              <span>Đoạn mã / dữ liệu chung</span>
+              <small id="sharedContextRange"></small>
+            </summary>
+            <div id="sharedContextText" class="markdown"></div>
+          </details>
+          <article id="questionText" class="markdown"></article>
+          <div id="optionsList" class="options"></div>
+          <div class="actions">
+            <button id="checkBtn" class="primary" type="button">Kiểm tra đáp án</button>
+            <button id="showAnswerBtn" class="secondary" type="button">Xem đáp án</button>
+            <button id="shuffleBtn" class="secondary" type="button">Trộn câu</button>
+          </div>
+          <aside id="feedbackBox" class="feedback" hidden></aside>
+        </section>
+
+        <section id="resultCard" class="result-card" hidden>
+          <h2>Kết quả kiểm tra</h2>
+          <p id="resultSummary"></p>
+          <div id="resultBreakdown" class="result-breakdown"></div>
+          <button id="reviewWrongBtn" class="primary" type="button">Ôn lại câu sai</button>
+          <button id="resetTestBtn" class="secondary" type="button">Làm bài khác</button>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
